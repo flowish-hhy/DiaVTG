@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="DiaVTG: Multi-Turn Reasoning Framework for Video Temporal Grounding."
+    >
+    <title>DiaVTG</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#">DiaVTG</a>
+        <div class="nav-links">
+          <a href="#abstract">Abstract</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#cite">Cite</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="venue">Project page</p>
+        <h1>DiaVTG: Multi-Turn Reasoning Framework for Video Temporal Grounding</h1>
+        <p class="authors">
+          Hongyu Huang, Junyi Yang, Sipeng Yang, Xiaogang Jin
+        </p>
+        <p class="affiliation">
+          State Key Laboratory of CAD &amp; CG, Zhejiang University
+        </p>
+
+        <div class="actions" aria-label="Project links">
+          <a class="button muted" href="#" aria-disabled="true">Paper Coming Soon</a>
+          <a class="button muted" href="#" aria-disabled="true">Code Coming Soon</a>
+        </div>
+      </section>
+
+      <section class="teaser" aria-label="DiaVTG teaser">
+        <img
+          src="assets/teaser.png"
+          alt="DiaVTG method teaser showing direct timestamp prediction and boundary verification."
+        >
+      </section>
+
+      <section id="abstract" class="section">
+        <h2>Abstract</h2>
+        <p>
+          Video Temporal Grounding (VTG) aims to localize specific events in
+          videos from natural language queries. Existing Video Large Language
+          Model based methods often struggle with precise timestamp prediction
+          because videos are represented by sparsely sampled frames. DiaVTG
+          reformulates temporal localization as a multi-turn boundary
+          verification problem: instead of directly asking where an event
+          occurs, the model verifies whether candidate clips contain the target
+          start or end boundary and progressively refines the prediction.
+        </p>
+        <p>
+          The framework combines hierarchical verification with case-adaptive
+          search and refinement strategies, improving temporal boundary accuracy
+          across Vid-LLM architectures. We also introduce VTG-BR-36K, an
+          instruction-tuning dataset designed to strengthen boundary verification
+          and iterative refinement for precise event localization.
+        </p>
+      </section>
+
+      <section id="method" class="section">
+        <h2>Method</h2>
+        <p>
+          DiaVTG first obtains an initial temporal prediction from a Vid-LLM,
+          then checks whether the predicted start and end regions correctly
+          correspond to the queried event boundaries. Based on the verification
+          outcome, DiaVTG selects one of three refinement paths: iterative
+          boundary refinement for approximately correct predictions, video-range
+          extension search when one boundary is reliable, and global segment
+          search when both boundaries are likely incorrect.
+        </p>
+        <p>
+          Through this dialogue-style process, the model repeatedly narrows or
+          expands candidate windows using local evidence around event boundaries.
+          This converts fine-grained timestamp prediction into video
+          understanding and relevance assessment, allowing DiaVTG to improve
+          localization precision without changing the base model architecture.
+        </p>
+      </section>
+
+      <section id="results" class="section">
+        <h2>Results</h2>
+        <p class="coming-soon">Coming Soon</p>
+      </section>
+
+      <section id="cite" class="section">
+        <h2>Cite</h2>
+        <pre><code>Coming Soon</code></pre>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>DiaVTG</p>
+    </footer>
+  </body>
+</html>
